@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Spend less time waiting. QueueFlow helps teams run calmer, smarter queues.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>QueueFlow — Your place in line, made simple</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/queueflow.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/queueflow-192.png">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="QueueFlow home" data-action="browse">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>queueflow</span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+            <button class="nav-link" type="button" data-action="browse">Find a queue</button>
+            <button class="nav-link" type="button" data-action="dashboard">For your business</button>
+            <div id="account-nav" class="account-nav"></div>
+        </nav>
+    </header>
+
+    <main id="app" class="page-shell" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span> Loading QueueFlow…</div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="/" data-action="browse">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>queueflow</span>
+        </a>
+        <span>Better lines. Better days.</span>
+    </footer>
+</body>
+</html>

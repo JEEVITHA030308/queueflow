@@ -1,0 +1,31 @@
+{
+  "name": "QueueFlow — Smart Queue Management",
+  "short_name": "QueueFlow",
+  "description": "Join queues remotely and manage visitor flow in real time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f4",
+  "theme_color": "#147d59",
+  "icons": [
+    {
+      "src": "/icons/queueflow-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/queueflow-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/queueflow.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
