@@ -29,7 +29,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager --channel=0 "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager --channel=3 "platforms;android-37.0" "platform-tools"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
