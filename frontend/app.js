@@ -42,7 +42,7 @@
 
         let response;
         try {
-            response = await fetch(`/api${path}`, {
+            response = await fetch(`https://queueflow-8twf.onrender.com/api${path}`, {
                 method: options.method || "GET",
                 headers,
                 body: options.body === undefined ? undefined : JSON.stringify(options.body)
