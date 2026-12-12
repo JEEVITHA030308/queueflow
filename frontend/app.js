@@ -32,7 +32,10 @@
     }
 
     async function request(path, options = {}) {
-        const headers = { "Content-Type": "application/json" };
+        const headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        };
         if (session && session.token) {
             headers.Authorization = `Bearer ${session.token}`;
         }
@@ -51,17 +54,18 @@
                 : "Check that the QueueFlow server is online.";
             throw new Error(`Cannot reach the QueueFlow API. ${guidance}`);
         }
+        const responseBody = await response.text();
         let data;
         try {
-            data = await response.json();
+            data = JSON.parse(responseBody);
         } catch (error) {
-            throw new Error("The server returned an invalid response");
+            throw new Error(`The server returned an invalid response (HTTP ${response.status})`);
         }
         if (!response.ok) {
             if (response.status === 401 && session) {
                 signOut(false);
             }
-            throw new Error(data.message || `Request failed (${response.status})`);
+            throw new Error(data && data.message || `Request failed (${response.status})`);
         }
         return data;
     }
@@ -343,6 +347,9 @@
         const values = Object.fromEntries(new FormData(form).entries());
         const endpoint = authMode === "register" ? "/auth/register" : "/auth/login";
         const data = await request(endpoint, { method: "POST", body: values });
+        if (!data || typeof data.token !== "string" || !data.token || !data.user || typeof data.user !== "object") {
+            throw new Error("The server returned an incomplete authentication response");
+        }
         session = { token: data.token, user: data.user };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
         updateAccountNav();
